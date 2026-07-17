@@ -47,6 +47,9 @@ final class SessionEngine: ObservableObject {
         do {
             try soundEngine.start()
         } catch {
+            #if DEBUG
+            print("SessionEngine: soundEngine.start() failed: \(error)")
+            #endif
             return
         }
 

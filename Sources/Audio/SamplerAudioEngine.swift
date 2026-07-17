@@ -1,9 +1,5 @@
 import AVFoundation
 
-enum SamplerAudioEngineError: Error {
-    case instrumentLoadFailed
-}
-
 /// AVAudioEngine + AVAudioUnitSampler. Note on/off calls are dispatched from
 /// a dedicated high-priority queue that blocks on mach_wait_until until the
 /// target host time, then fires — this keeps precise timing off the actual
@@ -13,8 +9,6 @@ final class SamplerAudioEngine: SoundEngine {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
     private let schedulingQueue = DispatchQueue(label: "com.gesturecomposer.audio.scheduling", qos: .userInteractive)
-
-    private static let builtInDLSPath = "/System/Library/Components/CoreAudio.component/Contents/Resources/gs_instruments.dls"
 
     func start() throws {
         try configureAudioSession()
@@ -27,7 +21,7 @@ final class SamplerAudioEngine: SoundEngine {
         reverb.loadFactoryPreset(.mediumRoom)
         reverb.wetDryMix = 15
 
-        try loadInstrument()
+        loadInstrument()
         try engine.start()
     }
 
@@ -63,19 +57,23 @@ final class SamplerAudioEngine: SoundEngine {
         #endif
     }
 
-    private func loadInstrument() throws {
-        let bankMSB = UInt8(kAUSampler_DefaultMelodicBankMSB)
-        let bankLSB = UInt8(kAUSampler_DefaultBankLSB)
-
-        if let bundledURL = Bundle.main.url(forResource: "GMPiano", withExtension: "sf2") {
-            try sampler.loadSoundBankInstrument(at: bundledURL, program: 0, bankMSB: bankMSB, bankLSB: bankLSB)
-            return
+    /// Loads a bundled GM SoundFont if one is present. Without one,
+    /// AVAudioUnitSampler still plays its built-in default patch — there is
+    /// no system-provided soundbank path on iOS (that trick only exists on
+    /// macOS), so this must never be treated as a hard failure.
+    private func loadInstrument() {
+        guard let bundledURL = Bundle.main.url(forResource: "GMPiano", withExtension: "sf2") else { return }
+        do {
+            try sampler.loadSoundBankInstrument(
+                at: bundledURL,
+                program: 0,
+                bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
+                bankLSB: UInt8(kAUSampler_DefaultBankLSB)
+            )
+        } catch {
+            #if DEBUG
+            print("SamplerAudioEngine: failed to load bundled GMPiano.sf2: \(error)")
+            #endif
         }
-
-        let dlsURL = URL(fileURLWithPath: Self.builtInDLSPath)
-        guard FileManager.default.fileExists(atPath: dlsURL.path) else {
-            throw SamplerAudioEngineError.instrumentLoadFailed
-        }
-        try sampler.loadSoundBankInstrument(at: dlsURL, program: 0, bankMSB: bankMSB, bankLSB: bankLSB)
     }
 }
