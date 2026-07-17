@@ -1,0 +1,80 @@
+import Foundation
+
+// MARK: - Shared types (kept in sync with docs/data-model.md)
+
+enum MusicalKey: String, Codable, CaseIterable {
+    case cMajor, aMinor, cPentatonic, dDorian
+}
+
+struct MotionFeatureVector {           // produced at 30 Hz
+    var energy: Float                  // [0, 1] after normalization
+    var smoothness: Float              // [0, 1]
+    var tilt: Float                    // [-1, 1]
+    var yawRate: Float                 // rad/s, signed
+    var periodicity: Float?            // autocorrelation peak, nil if none
+    var tempoEstimateBPM: Double?
+    var dominantAxis: Int              // 0=x 1=y 2=z
+    var timestamp: TimeInterval        // host time
+}
+
+struct ConditioningVector {
+    var noteDensity: Float             // notes per beat [0.5, 8]
+    var velocity: Float                // [40, 115]
+    var registerCenter: Float          // MIDI [48, 84]
+    var articulation: Float            // gate ratio [0.2, 1.0]
+    var tension: Float                 // [0, 1] diatonic→chromatic
+}
+
+struct NoteEvent: Equatable {
+    var pitch: UInt8
+    var velocity: UInt8
+    var startBeat: Double
+    var durationBeats: Double
+}
+
+protocol NoteGenerator {
+    func nextEvents(until beat: Double,
+                    conditioning: ConditioningVector) -> [NoteEvent]
+    func reset(key: MusicalKey, seed: UInt64?)
+}
+
+struct UserProfile: Codable {
+    var featureRanges: [String: ClosedRange<Float>]
+    var mappingWeights: [[Float]]
+    var calibrationDate: Date?
+}
+
+struct Composition: Codable, Identifiable {
+    let id: UUID
+    var title: String
+    var createdAt: Date
+    var duration: TimeInterval
+    var key: MusicalKey
+    var tempoBPM: Double
+    var instrumentID: String
+    var midiFileRelativePath: String
+}
+
+// MARK: - M1 pipeline protocols
+// Every non-UI pipeline component builds against one of these, per CLAUDE.md.
+
+protocol MotionFeatureExtracting: AnyObject {
+    var onFeatureVector: ((MotionFeatureVector) -> Void)? { get set }
+    func start()
+    func stop()
+}
+
+protocol GestureMapping {
+    func map(_ features: MotionFeatureVector) -> ConditioningVector
+}
+
+protocol MIDIEventScheduling: AnyObject {
+    func schedule(_ events: [NoteEvent], beatClock: BeatClock)
+}
+
+protocol SoundEngine: AnyObject {
+    func start() throws
+    func stop()
+    func scheduleNoteOn(pitch: UInt8, velocity: UInt8, atHostTime hostTime: UInt64)
+    func scheduleNoteOff(pitch: UInt8, atHostTime hostTime: UInt64)
+}

@@ -1,0 +1,564 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1923E8C3CA7AD32D1F90E61E /* BeatClockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1580B2E3755B0BB5B0B12F8 /* BeatClockTests.swift */; };
+		1C63CC8FDE3F9EC2F8230A78 /* ScaleQuantizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D70C625C8B3AFE5BB68CC9 /* ScaleQuantizerTests.swift */; };
+		28225A28DAC381EED500F30B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 315387A51B8E6FFC03B5E591 /* Assets.xcassets */; };
+		346B1F98CB5928B975912CA8 /* MIDIEventBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53FB603ECD2925164A702D44 /* MIDIEventBus.swift */; };
+		41B0AD8110F5FF465EF2E33D /* SeededRandomNumberGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630E04416396017EFF08F9C4 /* SeededRandomNumberGenerator.swift */; };
+		48A85E0740D3650038632206 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3258765CB39D77B69C1688C /* SessionView.swift */; };
+		5249F959EA28089BAA557CF0 /* RuleBasedGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9FEB2F55309A280BC67C08 /* RuleBasedGenerator.swift */; };
+		6BA977D550A5249B4116ECEF /* MotionFeatureComputerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1238932385C92E676ED4EB5 /* MotionFeatureComputerTests.swift */; };
+		7C8FCA20C332A98BB3C09197 /* RuleBasedGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B264AC7B7EDEBA462681D45 /* RuleBasedGeneratorTests.swift */; };
+		817D7B8238DE5CBAF8237B46 /* BeatClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B531EA7B9A38F80EBDF27D3D /* BeatClock.swift */; };
+		84459D88A5BAC43C9AD105BB /* Protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 407319EEA3CF7FF454D6644D /* Protocols.swift */; };
+		88AD40575F23AA1F73B3EF52 /* SessionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6EE077A07E15E55EC0F3D0F /* SessionEngine.swift */; };
+		88C7E267A88375AD94307DBD /* GestureComposerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2469CD94D5FD489D58044E /* GestureComposerApp.swift */; };
+		983EF1D701AD77DC98A28980 /* SamplerAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77F72822715366118ADCFAE /* SamplerAudioEngine.swift */; };
+		AEE7941F1E4C83C4E721BA6F /* MotionFeatureComputer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3DFD462E9254206952C14C8 /* MotionFeatureComputer.swift */; };
+		B4E682F0D9B2200225EEDA25 /* OnePoleLowPassFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2F000F77E0739814BFE62B /* OnePoleLowPassFilter.swift */; };
+		C08C8B7B539E7134E51E83C8 /* MotionFeatureExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86BD0144B54B6F51C262E3ED /* MotionFeatureExtractor.swift */; };
+		C6ECD0ADC2E6E16B9C439D2B /* GestureMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */; };
+		E38D3BB8DD73BE1A7A1B603B /* GestureMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935A1DB85F7D9FB286BB6FEE /* GestureMapper.swift */; };
+		F4766AEE5F938D444D60F879 /* ScaleTables.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		540126C0A5F4F673146C0DA7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E0B9B199EBE3CC4BF11E8170 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3108EF9E6AFECFE4390C0805;
+			remoteInfo = GestureComposer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B264AC7B7EDEBA462681D45 /* RuleBasedGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleBasedGeneratorTests.swift; sourceTree = "<group>"; };
+		22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureMapperTests.swift; sourceTree = "<group>"; };
+		29D70C625C8B3AFE5BB68CC9 /* ScaleQuantizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleQuantizerTests.swift; sourceTree = "<group>"; };
+		315387A51B8E6FFC03B5E591 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		407319EEA3CF7FF454D6644D /* Protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
+		53FB603ECD2925164A702D44 /* MIDIEventBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIEventBus.swift; sourceTree = "<group>"; };
+		5727BEE90DDA0E1497D600AD /* GestureComposer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GestureComposer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		630E04416396017EFF08F9C4 /* SeededRandomNumberGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededRandomNumberGenerator.swift; sourceTree = "<group>"; };
+		86BD0144B54B6F51C262E3ED /* MotionFeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionFeatureExtractor.swift; sourceTree = "<group>"; };
+		8B9FEB2F55309A280BC67C08 /* RuleBasedGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleBasedGenerator.swift; sourceTree = "<group>"; };
+		935A1DB85F7D9FB286BB6FEE /* GestureMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureMapper.swift; sourceTree = "<group>"; };
+		A3258765CB39D77B69C1688C /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		A77F72822715366118ADCFAE /* SamplerAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamplerAudioEngine.swift; sourceTree = "<group>"; };
+		B531EA7B9A38F80EBDF27D3D /* BeatClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatClock.swift; sourceTree = "<group>"; };
+		B6F09646EF9A537057A32A52 /* GestureComposerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GestureComposerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE2F000F77E0739814BFE62B /* OnePoleLowPassFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnePoleLowPassFilter.swift; sourceTree = "<group>"; };
+		D3DFD462E9254206952C14C8 /* MotionFeatureComputer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionFeatureComputer.swift; sourceTree = "<group>"; };
+		DD2469CD94D5FD489D58044E /* GestureComposerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureComposerApp.swift; sourceTree = "<group>"; };
+		E1580B2E3755B0BB5B0B12F8 /* BeatClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatClockTests.swift; sourceTree = "<group>"; };
+		F1238932385C92E676ED4EB5 /* MotionFeatureComputerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionFeatureComputerTests.swift; sourceTree = "<group>"; };
+		F6EE077A07E15E55EC0F3D0F /* SessionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionEngine.swift; sourceTree = "<group>"; };
+		F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleTables.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0841D6DF644BA6965E9B30F8 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				B531EA7B9A38F80EBDF27D3D /* BeatClock.swift */,
+				407319EEA3CF7FF454D6644D /* Protocols.swift */,
+				F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */,
+				630E04416396017EFF08F9C4 /* SeededRandomNumberGenerator.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		20A969FBCF227DC4A0BBFF5C /* Motion */ = {
+			isa = PBXGroup;
+			children = (
+				D3DFD462E9254206952C14C8 /* MotionFeatureComputer.swift */,
+				86BD0144B54B6F51C262E3ED /* MotionFeatureExtractor.swift */,
+				BE2F000F77E0739814BFE62B /* OnePoleLowPassFilter.swift */,
+			);
+			path = Motion;
+			sourceTree = "<group>";
+		};
+		2306600D60D2DED998530E12 /* GestureComposerTests */ = {
+			isa = PBXGroup;
+			children = (
+				E1580B2E3755B0BB5B0B12F8 /* BeatClockTests.swift */,
+				22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */,
+				F1238932385C92E676ED4EB5 /* MotionFeatureComputerTests.swift */,
+				0B264AC7B7EDEBA462681D45 /* RuleBasedGeneratorTests.swift */,
+				29D70C625C8B3AFE5BB68CC9 /* ScaleQuantizerTests.swift */,
+			);
+			path = GestureComposerTests;
+			sourceTree = "<group>";
+		};
+		256BC468BE3A43A30D3A4B94 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				A77F72822715366118ADCFAE /* SamplerAudioEngine.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		33AA9C3838944F5F6D31E40C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				315387A51B8E6FFC03B5E591 /* Assets.xcassets */,
+				DD2469CD94D5FD489D58044E /* GestureComposerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		41564A06CA6738AE15A1628C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5727BEE90DDA0E1497D600AD /* GestureComposer.app */,
+				B6F09646EF9A537057A32A52 /* GestureComposerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		45E49ED431EAFF104E3F81E8 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				33AA9C3838944F5F6D31E40C /* App */,
+				256BC468BE3A43A30D3A4B94 /* Audio */,
+				0841D6DF644BA6965E9B30F8 /* Core */,
+				87EB780A90833E3D42E810FA /* Generation */,
+				69ED7025086D3C2A1E01751E /* Mapping */,
+				CDE9667064B06A1184D11B8C /* MIDI */,
+				20A969FBCF227DC4A0BBFF5C /* Motion */,
+				F1D1654490EECDC362E5284C /* Session */,
+				55F9E5635D5EC8D9C114F9EE /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		55F9E5635D5EC8D9C114F9EE /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				A3258765CB39D77B69C1688C /* SessionView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		69ED7025086D3C2A1E01751E /* Mapping */ = {
+			isa = PBXGroup;
+			children = (
+				935A1DB85F7D9FB286BB6FEE /* GestureMapper.swift */,
+			);
+			path = Mapping;
+			sourceTree = "<group>";
+		};
+		8002D278CBC3361C05163F4C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2306600D60D2DED998530E12 /* GestureComposerTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		87EB780A90833E3D42E810FA /* Generation */ = {
+			isa = PBXGroup;
+			children = (
+				8B9FEB2F55309A280BC67C08 /* RuleBasedGenerator.swift */,
+			);
+			path = Generation;
+			sourceTree = "<group>";
+		};
+		CDE9667064B06A1184D11B8C /* MIDI */ = {
+			isa = PBXGroup;
+			children = (
+				53FB603ECD2925164A702D44 /* MIDIEventBus.swift */,
+			);
+			path = MIDI;
+			sourceTree = "<group>";
+		};
+		D8D7D1D2C6B008C1A2AAD7F7 = {
+			isa = PBXGroup;
+			children = (
+				45E49ED431EAFF104E3F81E8 /* Sources */,
+				8002D278CBC3361C05163F4C /* Tests */,
+				41564A06CA6738AE15A1628C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1D1654490EECDC362E5284C /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				F6EE077A07E15E55EC0F3D0F /* SessionEngine.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3108EF9E6AFECFE4390C0805 /* GestureComposer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC59D4B3C439A5B20579BAC9 /* Build configuration list for PBXNativeTarget "GestureComposer" */;
+			buildPhases = (
+				22D5FFE246E73D4C9EE2E26F /* Sources */,
+				442F64FD20708DB60267D400 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GestureComposer;
+			packageProductDependencies = (
+			);
+			productName = GestureComposer;
+			productReference = 5727BEE90DDA0E1497D600AD /* GestureComposer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		460BAB82101EDED269DDD8B3 /* GestureComposerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 31BA281A9D9C8CB318598A8B /* Build configuration list for PBXNativeTarget "GestureComposerTests" */;
+			buildPhases = (
+				E3E68862D0EB3E56DB3AB5A4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E026E457E4D1E03022FE1026 /* PBXTargetDependency */,
+			);
+			name = GestureComposerTests;
+			packageProductDependencies = (
+			);
+			productName = GestureComposerTests;
+			productReference = B6F09646EF9A537057A32A52 /* GestureComposerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E0B9B199EBE3CC4BF11E8170 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3108EF9E6AFECFE4390C0805 = {
+						ProvisioningStyle = Automatic;
+					};
+					460BAB82101EDED269DDD8B3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 60A812348F32DE738188095E /* Build configuration list for PBXProject "GestureComposer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D8D7D1D2C6B008C1A2AAD7F7;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3108EF9E6AFECFE4390C0805 /* GestureComposer */,
+				460BAB82101EDED269DDD8B3 /* GestureComposerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		442F64FD20708DB60267D400 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28225A28DAC381EED500F30B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		22D5FFE246E73D4C9EE2E26F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				817D7B8238DE5CBAF8237B46 /* BeatClock.swift in Sources */,
+				88C7E267A88375AD94307DBD /* GestureComposerApp.swift in Sources */,
+				E38D3BB8DD73BE1A7A1B603B /* GestureMapper.swift in Sources */,
+				346B1F98CB5928B975912CA8 /* MIDIEventBus.swift in Sources */,
+				AEE7941F1E4C83C4E721BA6F /* MotionFeatureComputer.swift in Sources */,
+				C08C8B7B539E7134E51E83C8 /* MotionFeatureExtractor.swift in Sources */,
+				B4E682F0D9B2200225EEDA25 /* OnePoleLowPassFilter.swift in Sources */,
+				84459D88A5BAC43C9AD105BB /* Protocols.swift in Sources */,
+				5249F959EA28089BAA557CF0 /* RuleBasedGenerator.swift in Sources */,
+				983EF1D701AD77DC98A28980 /* SamplerAudioEngine.swift in Sources */,
+				F4766AEE5F938D444D60F879 /* ScaleTables.swift in Sources */,
+				41B0AD8110F5FF465EF2E33D /* SeededRandomNumberGenerator.swift in Sources */,
+				88AD40575F23AA1F73B3EF52 /* SessionEngine.swift in Sources */,
+				48A85E0740D3650038632206 /* SessionView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3E68862D0EB3E56DB3AB5A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1923E8C3CA7AD32D1F90E61E /* BeatClockTests.swift in Sources */,
+				C6ECD0ADC2E6E16B9C439D2B /* GestureMapperTests.swift in Sources */,
+				6BA977D550A5249B4116ECEF /* MotionFeatureComputerTests.swift in Sources */,
+				7C8FCA20C332A98BB3C09197 /* RuleBasedGeneratorTests.swift in Sources */,
+				1C63CC8FDE3F9EC2F8230A78 /* ScaleQuantizerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E026E457E4D1E03022FE1026 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3108EF9E6AFECFE4390C0805 /* GestureComposer */;
+			targetProxy = 540126C0A5F4F673146C0DA7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1983D6F476C18C65D91FB6EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gesturecomposer.GestureComposerTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GestureComposer.app/GestureComposer";
+			};
+			name = Release;
+		};
+		215A663656A764C180E41098 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 2P7HZQ95SA;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gesturecomposer.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2589EBE66704A94EC71EC66E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		9B394A75BF8DD154B3F1A33A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		AEB8281F95427C03AE55BBA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 2P7HZQ95SA;
+				INFOPLIST_FILE = Sources/App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gesturecomposer.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F03141C835E7D55FC89F1DCF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gesturecomposer.GestureComposerTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GestureComposer.app/GestureComposer";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31BA281A9D9C8CB318598A8B /* Build configuration list for PBXNativeTarget "GestureComposerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F03141C835E7D55FC89F1DCF /* Debug */,
+				1983D6F476C18C65D91FB6EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		60A812348F32DE738188095E /* Build configuration list for PBXProject "GestureComposer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2589EBE66704A94EC71EC66E /* Debug */,
+				9B394A75BF8DD154B3F1A33A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DC59D4B3C439A5B20579BAC9 /* Build configuration list for PBXNativeTarget "GestureComposer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEB8281F95427C03AE55BBA2 /* Debug */,
+				215A663656A764C180E41098 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E0B9B199EBE3CC4BF11E8170 /* Project object */;
+}
