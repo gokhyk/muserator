@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -46,7 +46,7 @@
 		315387A51B8E6FFC03B5E591 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		407319EEA3CF7FF454D6644D /* Protocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
 		53FB603ECD2925164A702D44 /* MIDIEventBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIEventBus.swift; sourceTree = "<group>"; };
-		5727BEE90DDA0E1497D600AD /* GestureComposer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GestureComposer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5727BEE90DDA0E1497D600AD /* GestureComposer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GestureComposer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		630E04416396017EFF08F9C4 /* SeededRandomNumberGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededRandomNumberGenerator.swift; sourceTree = "<group>"; };
 		86BD0144B54B6F51C262E3ED /* MotionFeatureExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionFeatureExtractor.swift; sourceTree = "<group>"; };
 		8B9FEB2F55309A280BC67C08 /* RuleBasedGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleBasedGenerator.swift; sourceTree = "<group>"; };
@@ -246,7 +246,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					3108EF9E6AFECFE4390C0805 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					460BAB82101EDED269DDD8B3 = {
@@ -265,7 +264,6 @@
 			);
 			mainGroup = D8D7D1D2C6B008C1A2AAD7F7;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -356,6 +354,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 2P7HZQ95SA;
 				INFOPLIST_FILE = Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -497,6 +496,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 2P7HZQ95SA;
 				INFOPLIST_FILE = Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
