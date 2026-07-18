@@ -4,7 +4,7 @@ import SwiftUI
 struct GestureComposerApp: App {
     var body: some Scene {
         WindowGroup {
-            SessionView()
+            HomeView()
         }
     }
 }

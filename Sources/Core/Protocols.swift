@@ -78,3 +78,43 @@ protocol SoundEngine: AnyObject {
     func scheduleNoteOn(pitch: UInt8, velocity: UInt8, atHostTime hostTime: UInt64)
     func scheduleNoteOff(pitch: UInt8, atHostTime hostTime: UInt64)
 }
+
+// MARK: - M2 recording / library / playback protocols
+
+/// A finished recording: the in-memory MusicSequence (wrapped so it is
+/// disposed correctly) plus the metadata needed to save it as a Composition.
+struct RecordedSession {
+    let sequence: MIDISequence
+    let durationSeconds: TimeInterval
+    let key: MusicalKey
+    let tempoBPM: Double
+    let instrumentID: String
+    let noteCount: Int
+}
+
+protocol CompositionRecording: AnyObject {
+    func begin(key: MusicalKey, tempoBPM: Double, instrumentID: String)
+    /// Called with scale-quantized events, exactly as sent to the SoundEngine.
+    func record(_ events: [NoteEvent])
+    /// Returns nil if begin() was never called. Recorder is reset either way.
+    func finish() -> RecordedSession?
+}
+
+protocol LibraryStoring: AnyObject {
+    var compositions: [Composition] { get }
+    @discardableResult
+    func add(_ session: RecordedSession, title: String) throws -> Composition
+    func rename(_ id: UUID, to title: String) throws
+    func delete(_ id: UUID) throws
+    func midiFileURL(for composition: Composition) -> URL
+}
+
+protocol CompositionPlaying: AnyObject {
+    var isPlaying: Bool { get }
+    var duration: TimeInterval { get }
+    var currentPosition: TimeInterval { get }
+    func load(midiFileURL: URL) throws
+    func play()
+    func pause()
+    func seek(to position: TimeInterval)
+}

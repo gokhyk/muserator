@@ -1,7 +1,10 @@
 import SwiftUI
 
 struct SessionView: View {
+    let library: LibraryStore
+
     @StateObject private var engine = SessionEngine()
+    @Environment(\.dismiss) private var dismiss
 
     @State private var selectedKey: MusicalKey = .cMajor
     @State private var tempoBPM: Double = 100
@@ -10,8 +13,7 @@ struct SessionView: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            Text("GestureComposer")
-                .font(.title2.bold())
+            topBar
 
             preRollControls
                 .disabled(engine.isRunning)
@@ -29,6 +31,39 @@ struct SessionView: View {
             #endif
         }
         .padding()
+        .sheet(isPresented: saveSheetPresented) {
+            if let recording = engine.lastRecording {
+                SaveCompositionSheet(recording: recording, library: library) {
+                    engine.clearLastRecording()
+                }
+            }
+        }
+    }
+
+    /// Presented whenever stop() produced a recording with at least one note.
+    private var saveSheetPresented: Binding<Bool> {
+        Binding(
+            get: { (engine.lastRecording?.noteCount ?? 0) > 0 },
+            set: { if !$0 { engine.clearLastRecording() } }
+        )
+    }
+
+    private var topBar: some View {
+        ZStack {
+            Text("GestureComposer")
+                .font(.title2.bold())
+            HStack {
+                Spacer()
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
+                }
+                .disabled(engine.isRunning)
+            }
+        }
     }
 
     private var preRollControls: some View {
@@ -116,5 +151,5 @@ struct SessionView: View {
 }
 
 #Preview {
-    SessionView()
+    SessionView(library: LibraryStore(directory: FileManager.default.temporaryDirectory))
 }

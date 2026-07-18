@@ -16,11 +16,17 @@ final class SessionEngine: ObservableObject {
 
     var key: MusicalKey = .cMajor
     var tempoBPM: Double = 100
+    var instrumentID = "gm.acoustic-grand"
+
+    /// Set by stop(); the save sheet reads it and calls clearLastRecording()
+    /// after keeping or discarding.
+    @Published private(set) var lastRecording: RecordedSession?
 
     private let motionExtractor: MotionFeatureExtracting
     private let mapper: GestureMapping = GestureMapper()
     private let generator: NoteGenerator = RuleBasedGenerator()
     private let soundEngine: SoundEngine
+    private let recorder: CompositionRecording
 
     private var generationTimer: DispatchSourceTimer?
     private let generationQueue = DispatchQueue(label: "com.gesturecomposer.generation")
@@ -36,9 +42,11 @@ final class SessionEngine: ObservableObject {
     private static let maxLastNotes = 8
 
     init(motionExtractor: MotionFeatureExtracting = MotionFeatureExtractor(),
-         soundEngine: SoundEngine = SamplerAudioEngine()) {
+         soundEngine: SoundEngine = SamplerAudioEngine(),
+         recorder: CompositionRecording = CompositionRecorder()) {
         self.motionExtractor = motionExtractor
         self.soundEngine = soundEngine
+        self.recorder = recorder
     }
 
     func start() {
@@ -53,7 +61,9 @@ final class SessionEngine: ObservableObject {
             return
         }
 
-        let bus = MIDIEventBus(key: key, soundEngine: soundEngine)
+        lastRecording = nil
+        recorder.begin(key: key, tempoBPM: tempoBPM, instrumentID: instrumentID)
+        let bus = MIDIEventBus(key: key, soundEngine: soundEngine, recorder: recorder)
         let clock = BeatClock(tempoBPM: tempoBPM, startHostTime: mach_absolute_time())
         generator.reset(key: key, seed: nil)
 
@@ -80,7 +90,12 @@ final class SessionEngine: ObservableObject {
         generationTimer?.cancel()
         generationTimer = nil
         soundEngine.stop()
+        lastRecording = recorder.finish()
         isRunning = false
+    }
+
+    func clearLastRecording() {
+        lastRecording = nil
     }
 
     /// Called on the control queue (30 Hz), inside MotionFeatureExtractor.
