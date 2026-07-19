@@ -42,6 +42,14 @@
 		F1946DEC26FF589FBCAEBF77 /* cond_stats.json in Resources */ = {isa = PBXBuildFile; fileRef = E8FEB94C56606287740ECE49 /* cond_stats.json */; };
 		F4766AEE5F938D444D60F879 /* ScaleTables.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */; };
 		FCFE827F4B28858F5B09BCE1 /* CompositionPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47965F988AC31DE9B7293C74 /* CompositionPlayer.swift */; };
+		3E7B9C000000000000000201 /* MusicalityGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000101 /* MusicalityGuard.swift */; };
+		3E7B9C000000000000000202 /* GeneratorFlag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000102 /* GeneratorFlag.swift */; };
+		3E7B9C000000000000000203 /* CoreMLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000103 /* CoreMLGenerator.swift */; };
+		3E7B9C000000000000000204 /* TokenizerConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000104 /* TokenizerConfig.swift */; };
+		3E7B9C000000000000000205 /* SwiftTokenizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000105 /* SwiftTokenizer.swift */; };
+		3E7B9C000000000000000206 /* SwiftTokenizerParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000106 /* SwiftTokenizerParityTests.swift */; };
+		3E7B9C000000000000000207 /* MusicalityGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000107 /* MusicalityGuardTests.swift */; };
+		3E7B9C000000000000000208 /* CoreMLGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000108 /* CoreMLGeneratorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,6 +100,14 @@
 		F23E376E78F3F647D800C2C1 /* MIDISequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDISequence.swift; sourceTree = "<group>"; };
 		F6EE077A07E15E55EC0F3D0F /* SessionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionEngine.swift; sourceTree = "<group>"; };
 		F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleTables.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000101 /* MusicalityGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicalityGuard.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000102 /* GeneratorFlag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratorFlag.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000103 /* CoreMLGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreMLGenerator.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000104 /* TokenizerConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenizerConfig.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000105 /* SwiftTokenizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftTokenizer.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000106 /* SwiftTokenizerParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftTokenizerParityTests.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000107 /* MusicalityGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicalityGuardTests.swift; sourceTree = "<group>"; };
+		3E7B9C000000000000000108 /* CoreMLGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreMLGeneratorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -99,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				B531EA7B9A38F80EBDF27D3D /* BeatClock.swift */,
+				3E7B9C000000000000000101 /* MusicalityGuard.swift */,
 				407319EEA3CF7FF454D6644D /* Protocols.swift */,
 				F7D1FBA01FFCD7065AC365DA /* ScaleTables.swift */,
 				630E04416396017EFF08F9C4 /* SeededRandomNumberGenerator.swift */,
@@ -122,11 +139,14 @@
 				E1580B2E3755B0BB5B0B12F8 /* BeatClockTests.swift */,
 				EF375CCB225B7893987F362C /* CompositionPlayerTests.swift */,
 				8A491DE49E7E6631A7EB5DAF /* CompositionRecorderTests.swift */,
+				3E7B9C000000000000000108 /* CoreMLGeneratorTests.swift */,
 				22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */,
 				44D2D1AA09C41461648CBD90 /* LibraryStoreTests.swift */,
 				F1238932385C92E676ED4EB5 /* MotionFeatureComputerTests.swift */,
+				3E7B9C000000000000000107 /* MusicalityGuardTests.swift */,
 				0B264AC7B7EDEBA462681D45 /* RuleBasedGeneratorTests.swift */,
 				29D70C625C8B3AFE5BB68CC9 /* ScaleQuantizerTests.swift */,
+				3E7B9C000000000000000106 /* SwiftTokenizerParityTests.swift */,
 				AA84B770992BCF068CD41527 /* Resources */,
 			);
 			path = GestureComposerTests;
@@ -235,9 +255,21 @@
 		87EB780A90833E3D42E810FA /* Generation */ = {
 			isa = PBXGroup;
 			children = (
+				3E7B9C000000000000000103 /* CoreMLGenerator.swift */,
+				3E7B9C000000000000000102 /* GeneratorFlag.swift */,
 				8B9FEB2F55309A280BC67C08 /* RuleBasedGenerator.swift */,
+				3E7B9C000000000000000301 /* Tokenizer */,
 			);
 			path = Generation;
+			sourceTree = "<group>";
+		};
+		3E7B9C000000000000000301 /* Tokenizer */ = {
+			isa = PBXGroup;
+			children = (
+				3E7B9C000000000000000105 /* SwiftTokenizer.swift */,
+				3E7B9C000000000000000104 /* TokenizerConfig.swift */,
+			);
+			path = Tokenizer;
 			sourceTree = "<group>";
 		};
 		AA84B770992BCF068CD41527 /* Resources */ = {
@@ -399,6 +431,11 @@
 				41B0AD8110F5FF465EF2E33D /* SeededRandomNumberGenerator.swift in Sources */,
 				88AD40575F23AA1F73B3EF52 /* SessionEngine.swift in Sources */,
 				48A85E0740D3650038632206 /* SessionView.swift in Sources */,
+				3E7B9C000000000000000201 /* MusicalityGuard.swift in Sources */,
+				3E7B9C000000000000000202 /* GeneratorFlag.swift in Sources */,
+				3E7B9C000000000000000203 /* CoreMLGenerator.swift in Sources */,
+				3E7B9C000000000000000204 /* TokenizerConfig.swift in Sources */,
+				3E7B9C000000000000000205 /* SwiftTokenizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,6 +451,9 @@
 				6BA977D550A5249B4116ECEF /* MotionFeatureComputerTests.swift in Sources */,
 				7C8FCA20C332A98BB3C09197 /* RuleBasedGeneratorTests.swift in Sources */,
 				1C63CC8FDE3F9EC2F8230A78 /* ScaleQuantizerTests.swift in Sources */,
+				3E7B9C000000000000000206 /* SwiftTokenizerParityTests.swift in Sources */,
+				3E7B9C000000000000000207 /* MusicalityGuardTests.swift in Sources */,
+				3E7B9C000000000000000208 /* CoreMLGeneratorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

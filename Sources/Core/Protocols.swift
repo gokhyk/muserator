@@ -69,7 +69,24 @@ protocol GestureMapping {
 }
 
 protocol MIDIEventScheduling: AnyObject {
-    func schedule(_ events: [NoteEvent], beatClock: BeatClock)
+    /// Conditioning rides along so the shared MusicalityGuard post-processing
+    /// (tension-aware scale mask etc.) can be applied at the choke point.
+    func schedule(_ events: [NoteEvent], conditioning: ConditioningVector, beatClock: BeatClock)
+}
+
+/// Shared post-processing between all NoteGenerators (M3): scale mask,
+/// swing-aware onset quantize + humanization, velocity clamp. Seeded so
+/// deterministic replay holds.
+protocol MusicalityGuarding: AnyObject {
+    func reset(key: MusicalKey, seed: UInt64?)
+    func process(_ events: [NoteEvent], conditioning: ConditioningVector) -> [NoteEvent]
+}
+
+/// Swift mirror of the training-side tokenizer (M3). Parity with the Python
+/// implementation is enforced by tests against parity_vectors.json.
+protocol NoteTokenizing {
+    func decode(_ tokens: [Int]) -> [NoteEvent]
+    func encode(_ events: [NoteEvent]) -> [Int]
 }
 
 protocol SoundEngine: AnyObject {

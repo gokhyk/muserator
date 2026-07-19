@@ -8,6 +8,9 @@ struct SessionView: View {
 
     @State private var selectedKey: MusicalKey = .cMajor
     @State private var tempoBPM: Double = 100
+    #if DEBUG
+    @AppStorage(GeneratorFlag.defaultsKey) private var generatorFlagRaw = GeneratorFlag.coreML.rawValue
+    #endif
 
     private let hapticGenerator = UIImpactFeedbackGenerator(style: .medium)
 
@@ -80,6 +83,16 @@ struct SessionView: View {
                     .font(.caption)
                 Slider(value: $tempoBPM, in: 60...160, step: 1)
             }
+
+            #if DEBUG
+            // A/B toggle for the M3 exit criteria: model vs rules.
+            Picker("Generator", selection: $generatorFlagRaw) {
+                ForEach(GeneratorFlag.allCases) { flag in
+                    Text(flag.label).tag(flag.rawValue)
+                }
+            }
+            .pickerStyle(.segmented)
+            #endif
         }
     }
 

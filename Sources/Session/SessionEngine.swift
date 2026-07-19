@@ -24,7 +24,9 @@ final class SessionEngine: ObservableObject {
 
     private let motionExtractor: MotionFeatureExtracting
     private let mapper: GestureMapping = GestureMapper()
-    private let generator: NoteGenerator = RuleBasedGenerator()
+    /// Chosen per session from GeneratorFlag (rules vs Core ML model).
+    private var generator: NoteGenerator = RuleBasedGenerator()
+    private let musicalityGuard: MusicalityGuarding = MusicalityGuard()
     private let soundEngine: SoundEngine
     private let recorder: CompositionRecording
 
@@ -63,8 +65,10 @@ final class SessionEngine: ObservableObject {
 
         lastRecording = nil
         recorder.begin(key: key, tempoBPM: tempoBPM, instrumentID: instrumentID)
-        let bus = MIDIEventBus(key: key, soundEngine: soundEngine, recorder: recorder)
+        musicalityGuard.reset(key: key, seed: nil)
+        let bus = MIDIEventBus(musicalityGuard: musicalityGuard, soundEngine: soundEngine, recorder: recorder)
         let clock = BeatClock(tempoBPM: tempoBPM, startHostTime: mach_absolute_time())
+        generator = GeneratorFlag.current.makeGenerator()
         generator.reset(key: key, seed: nil)
 
         motionExtractor.onFeatureVector = { [weak self] features in
@@ -123,7 +127,7 @@ final class SessionEngine: ObservableObject {
         let events = generator.nextEvents(until: targetBeat, conditioning: conditioning)
         guard !events.isEmpty else { return }
 
-        bus.schedule(events, beatClock: clock)
+        bus.schedule(events, conditioning: conditioning, beatClock: clock)
 
         guard let last = events.last else { return }
         let scheduleSeconds = clock.secondsSinceBoot(forHostTime: clock.hostTime(forBeat: last.startBeat))

@@ -1,63 +1,95 @@
 import AVFoundation
 
-/// AVMIDIPlayer-based playback for saved compositions, using the same bundled
-/// SoundFont as the live SamplerAudioEngine so playback matches what the user
-/// heard. (Without a bundled bank, AVMIDIPlayer falls back to its default
-/// patch — same behavior as the live engine.)
+/// Playback for saved compositions via AVAudioSequencer driving the exact
+/// same node chain as the live SamplerAudioEngine (sampler → reverb → mixer,
+/// same instrument-loading rules), so playback matches what the user heard.
 ///
-/// The progress timer only drives the UI progress bar; playback timing itself
-/// is entirely inside AVMIDIPlayer, so the "no UI timers for notes" constraint
-/// is untouched.
+/// Deviation from docs/m2-compositions.md: AVMIDIPlayer requires a bundled
+/// SoundFont on iOS and this project ships none — it would be silent on
+/// device while the live sampler plays its built-in default patch. The
+/// sequencer route uses whatever the live engine uses, bundled font or not.
+///
+/// The progress timer only drives the UI progress bar; note timing is
+/// entirely inside AVAudioSequencer/CoreAudio, so the "no UI timers for
+/// notes" constraint is untouched.
 final class CompositionPlayer: ObservableObject, CompositionPlaying {
     @Published private(set) var isPlaying = false
     @Published private(set) var currentPosition: TimeInterval = 0
+    @Published private(set) var duration: TimeInterval = 0
 
-    var duration: TimeInterval { player?.duration ?? 0 }
-
-    private var player: AVMIDIPlayer?
+    private let engine = AVAudioEngine()
+    private let sampler = AVAudioUnitSampler()
+    private var sequencer: AVAudioSequencer?
     private var progressTimer: Timer?
 
+    init() {
+        let reverb = AVAudioUnitReverb()
+        engine.attach(sampler)
+        engine.attach(reverb)
+        engine.connect(sampler, to: reverb, format: nil)
+        engine.connect(reverb, to: engine.mainMixerNode, format: nil)
+        reverb.loadFactoryPreset(.mediumRoom)
+        reverb.wetDryMix = 15
+        loadInstrument()
+    }
+
+    deinit {
+        progressTimer?.invalidate()
+        sequencer?.stop()
+        engine.stop()
+    }
+
     func load(midiFileURL: URL) throws {
-        stopProgressTimer()
-        let soundBankURL = Bundle.main.url(forResource: "GMPiano", withExtension: "sf2")
-        let player = try AVMIDIPlayer(contentsOf: midiFileURL, soundBankURL: soundBankURL)
-        player.prepareToPlay()
-        self.player = player
+        pause()
+        let sequencer = AVAudioSequencer(audioEngine: engine)
+        try sequencer.load(from: midiFileURL, options: [])
+        self.sequencer = sequencer
+        duration = sequencer.tracks.map(\.lengthInSeconds).max() ?? 0
         currentPosition = 0
         isPlaying = false
     }
 
     func play() {
-        guard let player, !isPlaying else { return }
-        if player.currentPosition >= player.duration {
-            player.currentPosition = 0
-        }
-        player.play { [weak self] in
-            DispatchQueue.main.async { self?.playbackFinished() }
+        guard let sequencer, !isPlaying else { return }
+        do {
+            try configureAudioSession()
+            if !engine.isRunning {
+                try engine.start()
+            }
+            if sequencer.currentPositionInSeconds >= duration {
+                sequencer.currentPositionInSeconds = 0
+            }
+            sequencer.prepareToPlay()
+            try sequencer.start()
+        } catch {
+            #if DEBUG
+            print("CompositionPlayer: failed to start playback: \(error)")
+            #endif
+            return
         }
         isPlaying = true
         startProgressTimer()
     }
 
     func pause() {
-        guard let player, isPlaying else { return }
-        player.stop() // AVMIDIPlayer.stop() pauses; currentPosition is preserved
+        guard let sequencer else { return }
+        sequencer.stop() // position is preserved
         isPlaying = false
         stopProgressTimer()
-        currentPosition = player.currentPosition
+        currentPosition = min(sequencer.currentPositionInSeconds, duration)
     }
 
     func seek(to position: TimeInterval) {
-        guard let player else { return }
-        player.currentPosition = max(0, min(position, player.duration))
-        currentPosition = player.currentPosition
+        guard let sequencer else { return }
+        let clamped = max(0, min(position, duration))
+        sequencer.currentPositionInSeconds = clamped
+        currentPosition = clamped
     }
 
-    deinit {
-        progressTimer?.invalidate()
-    }
+    // MARK: - Private
 
     private func playbackFinished() {
+        sequencer?.stop()
         isPlaying = false
         stopProgressTimer()
         currentPosition = duration
@@ -66,8 +98,13 @@ final class CompositionPlayer: ObservableObject, CompositionPlaying {
     private func startProgressTimer() {
         stopProgressTimer()
         let timer = Timer(timeInterval: 1.0 / 30.0, repeats: true) { [weak self] _ in
-            guard let self, let player = self.player else { return }
-            self.currentPosition = player.currentPosition
+            guard let self, let sequencer = self.sequencer else { return }
+            let position = sequencer.currentPositionInSeconds
+            if position >= self.duration {
+                self.playbackFinished()
+            } else {
+                self.currentPosition = position
+            }
         }
         RunLoop.main.add(timer, forMode: .common)
         progressTimer = timer
@@ -76,5 +113,31 @@ final class CompositionPlayer: ObservableObject, CompositionPlaying {
     private func stopProgressTimer() {
         progressTimer?.invalidate()
         progressTimer = nil
+    }
+
+    private func configureAudioSession() throws {
+        #if os(iOS)
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playback, mode: .default)
+        try session.setActive(true)
+        #endif
+    }
+
+    /// Same rules as SamplerAudioEngine.loadInstrument(): a bundled GM
+    /// SoundFont if present, otherwise the sampler's built-in default patch.
+    private func loadInstrument() {
+        guard let bundledURL = Bundle.main.url(forResource: "GMPiano", withExtension: "sf2") else { return }
+        do {
+            try sampler.loadSoundBankInstrument(
+                at: bundledURL,
+                program: 0,
+                bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
+                bankLSB: UInt8(kAUSampler_DefaultBankLSB)
+            )
+        } catch {
+            #if DEBUG
+            print("CompositionPlayer: failed to load bundled GMPiano.sf2: \(error)")
+            #endif
+        }
     }
 }

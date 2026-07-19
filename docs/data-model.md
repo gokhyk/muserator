@@ -90,6 +90,21 @@ protocol CompositionPlaying: AnyObject {
     func pause()
     func seek(to position: TimeInterval)
 }
+
+// M3: shared post-processing for all generators (scale mask, onset
+// quantize/humanize, velocity clamp), applied at the MIDIEventBus choke
+// point — which is why MIDIEventScheduling.schedule carries conditioning.
+protocol MusicalityGuarding: AnyObject {
+    func reset(key: MusicalKey, seed: UInt64?)
+    func process(_ events: [NoteEvent], conditioning: ConditioningVector) -> [NoteEvent]
+}
+
+// M3: Swift mirror of the training-side tokenizer; parity enforced against
+// parity_vectors.json.
+protocol NoteTokenizing {
+    func decode(_ tokens: [Int]) -> [NoteEvent]
+    func encode(_ events: [NoteEvent]) -> [Int]
+}
 ```
 
 Tokenizer config (M3) lives in tokenizer.json bundled from training/; the Swift
