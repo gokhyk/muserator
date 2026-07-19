@@ -29,13 +29,14 @@ enum GeneratorFlag: String, CaseIterable, Identifiable {
     }
 
     /// CoreML silently degrades to rules if the bundled model can't load —
-    /// a session must always be able to start.
-    func makeGenerator() -> NoteGenerator {
+    /// a session must always be able to start. Tempo anchors the model's
+    /// seconds-based time bins to musical beats.
+    func makeGenerator(tempoBPM: Double = 120) -> NoteGenerator {
         switch self {
         case .ruleBased:
             return RuleBasedGenerator()
         case .coreML:
-            return CoreMLGenerator() ?? RuleBasedGenerator()
+            return CoreMLGenerator(tempoBPM: tempoBPM) ?? RuleBasedGenerator()
         }
     }
 }

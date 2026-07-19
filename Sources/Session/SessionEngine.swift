@@ -83,7 +83,7 @@ final class SessionEngine: ObservableObject {
         musicalityGuard.reset(key: key, seed: nil)
         let bus = MIDIEventBus(musicalityGuard: musicalityGuard, soundEngine: soundEngine, recorder: recorder)
         let clock = BeatClock(tempoBPM: tempoBPM, startHostTime: mach_absolute_time())
-        generator = GeneratorFlag.current.makeGenerator()
+        generator = GeneratorFlag.current.makeGenerator(tempoBPM: tempoBPM)
         generator.reset(key: key, seed: nil)
 
         motionExtractor.onFeatureVector = { [weak self] features in

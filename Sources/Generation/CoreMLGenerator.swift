@@ -8,6 +8,13 @@ import Foundation
 /// so replay stays deterministic) until the requested beat is covered, and
 /// decode them through SwiftTokenizer.
 ///
+/// Time units: the model's duration/shift bins are in *seconds*
+/// (duration_bins_sec / shift_bins_sec); SwiftTokenizer decodes them into
+/// grid units of grid_step_sec (0.125 s), which equal musical beats only at
+/// 480 BPM. This generator converts grid time to real musical time at the
+/// session tempo (beatsPerGridUnit) — without this, everything the model
+/// plays is stretched ~5× at typical tempos.
+///
 /// Latency guard: nextEvents() runs on the session's generation queue with a
 /// hard per-tick budget. If sampling overruns the budget (or prediction
 /// fails), the remainder of the tick is filled by RuleBasedGenerator and the
@@ -38,6 +45,18 @@ final class CoreMLGenerator: NoteGenerator {
     /// keeps the original duration token — only the emitted event is capped.
     static let maxNoteBeats = 8.0
 
+    /// Session tempo; SessionEngine sets it via GeneratorFlag.makeGenerator.
+    var tempoBPM: Double
+
+    /// Musical beats per decoded grid unit at the session tempo.
+    var beatsPerGridUnit: Double {
+        tokenizer.config.gridStepSec * tempoBPM / 60.0
+    }
+
+    private var musicalCursor: Double {
+        decoder.cursorBeats * beatsPerGridUnit
+    }
+
     private let model: MLModel
     private let tokenizer: SwiftTokenizer
     private let stats: ConditioningStats
@@ -60,7 +79,8 @@ final class CoreMLGenerator: NoteGenerator {
         return try? MLModel(contentsOf: url)
     }()
 
-    init?() {
+    init?(tempoBPM: Double = 120) {
+        self.tempoBPM = tempoBPM
         guard let model = Self.sharedModel,
               let config = try? TokenizerConfig.loadBundled(),
               let statsURL = Bundle.main.url(forResource: "cond_stats", withExtension: "json"),
@@ -88,13 +108,14 @@ final class CoreMLGenerator: NoteGenerator {
     }
 
     func nextEvents(until beat: Double, conditioning: ConditioningVector) -> [NoteEvent] {
-        guard decoder.cursorBeats < beat else { return [] }
+        guard musicalCursor < beat else { return [] }
 
         let tickStart = CFAbsoluteTimeGetCurrent()
+        let unitScale = beatsPerGridUnit
         var events: [NoteEvent] = []
         var tokensThisTick = 0
 
-        while decoder.cursorBeats < beat {
+        while musicalCursor < beat {
             let overBudget = CFAbsoluteTimeGetCurrent() - tickStart > Self.tickBudgetSeconds
             if overBudget || tokensThisTick >= Self.maxTokensPerTick {
                 events += fallbackFill(until: beat, conditioning: conditioning, reason: "tick budget exceeded")
@@ -106,7 +127,7 @@ final class CoreMLGenerator: NoteGenerator {
             }
 
             let restCap = lastNoteBeat + Self.maxRestBeats
-            let starving = decoder.cursorBeats >= restCap
+            let starving = musicalCursor >= restCap
             let token = sample(from: logits, forceNote: starving)
             tokensThisTick += 1
 
@@ -117,12 +138,14 @@ final class CoreMLGenerator: NoteGenerator {
             }
             appendToContext(token)
             if var event = decoder.consume(token) {
-                event.durationBeats = min(event.durationBeats, Self.maxNoteBeats)
+                // Grid units → musical beats at the session tempo.
+                event.startBeat *= unitScale
+                event.durationBeats = min(event.durationBeats * unitScale, Self.maxNoteBeats)
                 events.append(event)
                 lastNoteBeat = max(lastNoteBeat, event.startBeat)
-            } else if decoder.cursorBeats > restCap {
+            } else if musicalCursor > restCap {
                 // Oversized shift: bound the rest.
-                decoder.limitCursor(to: restCap)
+                decoder.limitCursor(to: restCap / unitScale)
             }
         }
         return events
@@ -133,28 +156,31 @@ final class CoreMLGenerator: NoteGenerator {
     private func fallbackFill(until beat: Double, conditioning: ConditioningVector, reason: String) -> [NoteEvent] {
         fallbackTickCount += 1
         #if DEBUG
-        print("CoreMLGenerator: falling back to rules for beat \(decoder.cursorBeats)..\(beat) (\(reason))")
+        print("CoreMLGenerator: falling back to rules for beat \(musicalCursor)..\(beat) (\(reason))")
         #endif
 
         // Bring the rule generator's internal cursor up to ours (discarding
-        // the gap), then generate the remainder of the tick.
-        _ = fallback.nextEvents(until: decoder.cursorBeats, conditioning: conditioning)
+        // the gap), then generate the remainder of the tick. The rule
+        // generator already works in musical beats — no conversion.
+        _ = fallback.nextEvents(until: musicalCursor, conditioning: conditioning)
         let events = fallback.nextEvents(until: beat, conditioning: conditioning)
 
-        // Re-encode into the token context (relative to the current cursor)
-        // so the model continues from something coherent. Sub-beat spacing is
-        // coarsened by the integer-beat shift bins; that's fine for context.
-        let base = decoder.cursorBeats
+        // Re-encode into the token context (relative to the current cursor,
+        // converted back to grid units) so the model continues from something
+        // coherent. Spacing is coarsened by the shift bins; fine for context.
+        let unitScale = beatsPerGridUnit
+        let base = musicalCursor
         let relative = events.map { event in
             var e = event
-            e.startBeat -= base
+            e.startBeat = (e.startBeat - base) / unitScale
+            e.durationBeats /= unitScale
             return e
         }
         for token in tokenizer.encode(relative) {
             appendToContext(token)
             _ = decoder.consume(token)
         }
-        decoder.advanceCursor(to: beat)
+        decoder.advanceCursor(to: beat / unitScale)
         if let lastStart = events.last?.startBeat {
             lastNoteBeat = max(lastNoteBeat, lastStart)
         }

@@ -11,6 +11,17 @@ final class CoreMLGeneratorTests: XCTestCase {
         XCTAssertNotNil(CoreMLGenerator(), "Model.mlpackage must compile into the app bundle and load")
     }
 
+    /// The tokenizer's time bins are in seconds (grid 0.125 s); musical time
+    /// must scale with session tempo — 0.125 beats/unit at 60 BPM, double
+    /// that at 120 BPM. (The units bug this guards against stretched all
+    /// model timing ~5× at typical tempos.)
+    func testGridTimeScalesWithTempo() throws {
+        let at60 = try XCTUnwrap(CoreMLGenerator(tempoBPM: 60))
+        let at120 = try XCTUnwrap(CoreMLGenerator(tempoBPM: 120))
+        XCTAssertEqual(at60.beatsPerGridUnit, 0.125, accuracy: 1e-9)
+        XCTAssertEqual(at120.beatsPerGridUnit, 0.25, accuracy: 1e-9)
+    }
+
     func testProducesEventsCoveringRequestedBeats() throws {
         let generator = try XCTUnwrap(CoreMLGenerator())
         generator.reset(key: .cMajor, seed: 42)
