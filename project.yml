@@ -21,6 +21,7 @@ targets:
       - path: Sources
         excludes:
           - App/Info.plist
+      - path: Resources
     info:
       path: Sources/App/Info.plist
       properties:

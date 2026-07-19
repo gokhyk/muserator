@@ -1,0 +1,398 @@
+[
+  {
+    "case": "single_note_min_duration",
+    "tokens": [
+      1,
+      3,
+      43,
+      48,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 48,
+        "velocity": 64,
+        "start_beat": 0.0,
+        "duration_beats": 1.0
+      }
+    ]
+  },
+  {
+    "case": "single_note_max_duration",
+    "tokens": [
+      1,
+      15,
+      43,
+      63,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 60,
+        "velocity": 64,
+        "start_beat": 0.0,
+        "duration_beats": 64.0
+      }
+    ]
+  },
+  {
+    "case": "ascending_scale_equal_timing",
+    "tokens": [
+      1,
+      15,
+      44,
+      52,
+      67,
+      17,
+      44,
+      52,
+      67,
+      19,
+      44,
+      52,
+      67,
+      20,
+      44,
+      52,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 60,
+        "velocity": 80,
+        "start_beat": 0.0,
+        "duration_beats": 3.031433
+      },
+      {
+        "pitch": 62,
+        "velocity": 80,
+        "start_beat": 4.0,
+        "duration_beats": 3.031433
+      },
+      {
+        "pitch": 64,
+        "velocity": 80,
+        "start_beat": 8.0,
+        "duration_beats": 3.031433
+      },
+      {
+        "pitch": 65,
+        "velocity": 80,
+        "start_beat": 12.0,
+        "duration_beats": 3.031433
+      }
+    ]
+  },
+  {
+    "case": "all_velocity_bins",
+    "tokens": [
+      1,
+      15,
+      40,
+      50,
+      65,
+      16,
+      41,
+      50,
+      65,
+      17,
+      42,
+      50,
+      65,
+      18,
+      43,
+      50,
+      65,
+      19,
+      44,
+      50,
+      65,
+      20,
+      45,
+      50,
+      65,
+      21,
+      46,
+      50,
+      65,
+      22,
+      47,
+      50,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 60,
+        "velocity": 16,
+        "start_beat": 0.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 61,
+        "velocity": 32,
+        "start_beat": 2.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 62,
+        "velocity": 48,
+        "start_beat": 4.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 63,
+        "velocity": 64,
+        "start_beat": 6.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 64,
+        "velocity": 80,
+        "start_beat": 8.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 65,
+        "velocity": 96,
+        "start_beat": 10.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 66,
+        "velocity": 112,
+        "start_beat": 12.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 67,
+        "velocity": 128,
+        "start_beat": 14.0,
+        "duration_beats": 1.741101
+      }
+    ]
+  },
+  {
+    "case": "max_time_shift_before_note",
+    "tokens": [
+      1,
+      75,
+      75,
+      15,
+      45,
+      52,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 60,
+        "velocity": 96,
+        "start_beat": 24.0,
+        "duration_beats": 3.031433
+      }
+    ]
+  },
+  {
+    "case": "pitch_range_extremes",
+    "tokens": [
+      1,
+      3,
+      44,
+      52,
+      67,
+      39,
+      44,
+      52,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 48,
+        "velocity": 80,
+        "start_beat": 0.0,
+        "duration_beats": 3.031433
+      },
+      {
+        "pitch": 84,
+        "velocity": 80,
+        "start_beat": 4.0,
+        "duration_beats": 3.031433
+      }
+    ]
+  },
+  {
+    "case": "dense_sixteen_notes_mixed_durations",
+    "tokens": [
+      1,
+      3,
+      40,
+      48,
+      64,
+      8,
+      41,
+      49,
+      64,
+      13,
+      42,
+      50,
+      64,
+      18,
+      43,
+      51,
+      64,
+      23,
+      44,
+      52,
+      64,
+      28,
+      45,
+      53,
+      64,
+      33,
+      46,
+      54,
+      64,
+      38,
+      47,
+      55,
+      64,
+      6,
+      40,
+      56,
+      64,
+      11,
+      41,
+      57,
+      64,
+      16,
+      42,
+      58,
+      64,
+      21,
+      43,
+      59,
+      64,
+      26,
+      44,
+      60,
+      64,
+      31,
+      45,
+      61,
+      64,
+      36,
+      46,
+      62,
+      64,
+      4,
+      47,
+      63,
+      2
+    ],
+    "expected_notes": [
+      {
+        "pitch": 48,
+        "velocity": 16,
+        "start_beat": 0.0,
+        "duration_beats": 1.0
+      },
+      {
+        "pitch": 53,
+        "velocity": 32,
+        "start_beat": 1.0,
+        "duration_beats": 1.319508
+      },
+      {
+        "pitch": 58,
+        "velocity": 48,
+        "start_beat": 2.0,
+        "duration_beats": 1.741101
+      },
+      {
+        "pitch": 63,
+        "velocity": 64,
+        "start_beat": 3.0,
+        "duration_beats": 2.297397
+      },
+      {
+        "pitch": 68,
+        "velocity": 80,
+        "start_beat": 4.0,
+        "duration_beats": 3.031433
+      },
+      {
+        "pitch": 73,
+        "velocity": 96,
+        "start_beat": 5.0,
+        "duration_beats": 4.0
+      },
+      {
+        "pitch": 78,
+        "velocity": 112,
+        "start_beat": 6.0,
+        "duration_beats": 5.278032
+      },
+      {
+        "pitch": 83,
+        "velocity": 128,
+        "start_beat": 7.0,
+        "duration_beats": 6.964405
+      },
+      {
+        "pitch": 51,
+        "velocity": 16,
+        "start_beat": 8.0,
+        "duration_beats": 9.189587
+      },
+      {
+        "pitch": 56,
+        "velocity": 32,
+        "start_beat": 9.0,
+        "duration_beats": 12.125733
+      },
+      {
+        "pitch": 61,
+        "velocity": 48,
+        "start_beat": 10.0,
+        "duration_beats": 16.0
+      },
+      {
+        "pitch": 66,
+        "velocity": 64,
+        "start_beat": 11.0,
+        "duration_beats": 21.112127
+      },
+      {
+        "pitch": 71,
+        "velocity": 80,
+        "start_beat": 12.0,
+        "duration_beats": 27.857618
+      },
+      {
+        "pitch": 76,
+        "velocity": 96,
+        "start_beat": 13.0,
+        "duration_beats": 36.758347
+      },
+      {
+        "pitch": 81,
+        "velocity": 112,
+        "start_beat": 14.0,
+        "duration_beats": 48.50293
+      },
+      {
+        "pitch": 49,
+        "velocity": 128,
+        "start_beat": 15.0,
+        "duration_beats": 64.0
+      }
+    ]
+  },
+  {
+    "case": "empty_sequence",
+    "tokens": [
+      1,
+      2
+    ],
+    "expected_notes": []
+  }
+]

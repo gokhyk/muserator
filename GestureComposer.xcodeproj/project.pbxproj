@@ -37,6 +37,7 @@
 		D20000000000000000000208 /* SaveCompositionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000108 /* SaveCompositionSheet.swift */; };
 		D20000000000000000000209 /* CompositionRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000109 /* CompositionRecorderTests.swift */; };
 		D2000000000000000000020A /* LibraryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2000000000000000000010A /* LibraryStoreTests.swift */; };
+		D2000000000000000000020B /* CompositionPlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2000000000000000000010B /* CompositionPlayerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +83,7 @@
 		D20000000000000000000108 /* SaveCompositionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveCompositionSheet.swift; sourceTree = "<group>"; };
 		D20000000000000000000109 /* CompositionRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionRecorderTests.swift; sourceTree = "<group>"; };
 		D2000000000000000000010A /* LibraryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStoreTests.swift; sourceTree = "<group>"; };
+		D2000000000000000000010B /* CompositionPlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionPlayerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -110,6 +112,7 @@
 			isa = PBXGroup;
 			children = (
 				E1580B2E3755B0BB5B0B12F8 /* BeatClockTests.swift */,
+				D2000000000000000000010B /* CompositionPlayerTests.swift */,
 				D20000000000000000000109 /* CompositionRecorderTests.swift */,
 				22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */,
 				D2000000000000000000010A /* LibraryStoreTests.swift */,
@@ -371,6 +374,7 @@
 				1C63CC8FDE3F9EC2F8230A78 /* ScaleQuantizerTests.swift in Sources */,
 				D20000000000000000000209 /* CompositionRecorderTests.swift in Sources */,
 				D2000000000000000000020A /* LibraryStoreTests.swift in Sources */,
+				D2000000000000000000020B /* CompositionPlayerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

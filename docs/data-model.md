@@ -54,6 +54,42 @@ struct Composition: Codable, Identifiable {
     var instrumentID: String
     var midiFileRelativePath: String
 }
+
+// M2: a finished recording, handed from CompositionRecorder to LibraryStore.
+// MIDISequence is the owning wrapper around a CoreAudio MusicSequence.
+struct RecordedSession {
+    let sequence: MIDISequence
+    let durationSeconds: TimeInterval
+    let key: MusicalKey
+    let tempoBPM: Double
+    let instrumentID: String
+    let noteCount: Int
+}
+
+protocol CompositionRecording: AnyObject {
+    func begin(key: MusicalKey, tempoBPM: Double, instrumentID: String)
+    func record(_ events: [NoteEvent])   // scale-quantized, as played
+    func finish() -> RecordedSession?
+}
+
+protocol LibraryStoring: AnyObject {
+    var compositions: [Composition] { get }
+    @discardableResult
+    func add(_ session: RecordedSession, title: String) throws -> Composition
+    func rename(_ id: UUID, to title: String) throws
+    func delete(_ id: UUID) throws
+    func midiFileURL(for composition: Composition) -> URL
+}
+
+protocol CompositionPlaying: AnyObject {
+    var isPlaying: Bool { get }
+    var duration: TimeInterval { get }
+    var currentPosition: TimeInterval { get }
+    func load(midiFileURL: URL) throws
+    func play()
+    func pause()
+    func seek(to position: TimeInterval)
+}
 ```
 
 Tokenizer config (M3) lives in tokenizer.json bundled from training/; the Swift
