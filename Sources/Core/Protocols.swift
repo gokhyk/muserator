@@ -96,6 +96,14 @@ protocol SoundEngine: AnyObject {
     func scheduleNoteOff(pitch: UInt8, atHostTime hostTime: UInt64)
 }
 
+/// Precise host-time execution used by SoundEngine implementations. Firing
+/// order follows host times, not enqueue order — overlapping notes depend
+/// on this.
+protocol HostTimeScheduling: AnyObject {
+    func schedule(atHostTime hostTime: UInt64, action: @escaping () -> Void)
+    func cancelAll()
+}
+
 // MARK: - M2 recording / library / playback protocols
 
 /// A finished recording: the in-memory MusicSequence (wrapped so it is

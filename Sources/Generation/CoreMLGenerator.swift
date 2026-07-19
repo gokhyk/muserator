@@ -33,6 +33,10 @@ final class CoreMLGenerator: NoteGenerator {
     /// trained model strongly favors SHIFT tokens after BOS; without this
     /// cap a session can start with unbounded silence.
     static let maxRestBeats = 4.0
+    /// Live-instrument policy: duration bins go up to 64 beats (~38 s at
+    /// 100 BPM); cap sustained notes to something playable. Token context
+    /// keeps the original duration token — only the emitted event is capped.
+    static let maxNoteBeats = 8.0
 
     private let model: MLModel
     private let tokenizer: SwiftTokenizer
@@ -112,7 +116,8 @@ final class CoreMLGenerator: NoteGenerator {
                 continue
             }
             appendToContext(token)
-            if let event = decoder.consume(token) {
+            if var event = decoder.consume(token) {
+                event.durationBeats = min(event.durationBeats, Self.maxNoteBeats)
                 events.append(event)
                 lastNoteBeat = max(lastNoteBeat, event.startBeat)
             } else if decoder.cursorBeats > restCap {

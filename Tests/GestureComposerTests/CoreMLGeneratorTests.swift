@@ -23,6 +23,8 @@ final class CoreMLGeneratorTests: XCTestCase {
         for event in events {
             XCTAssertGreaterThanOrEqual(event.startBeat, 0)
             XCTAssertGreaterThan(event.durationBeats, 0)
+            XCTAssertLessThanOrEqual(event.durationBeats, CoreMLGenerator.maxNoteBeats,
+                                     "live duration cap must bound sustained notes")
         }
         // Starts are non-decreasing: the cursor only moves forward.
         for (previous, next) in zip(events, events.dropFirst()) {

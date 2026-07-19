@@ -1,50 +1,48 @@
 import AVFoundation
 
-/// AVAudioEngine + AVAudioUnitSampler. Note on/off calls are dispatched from
-/// a dedicated high-priority queue that blocks on mach_wait_until until the
-/// target host time, then fires — this keeps precise timing off the actual
-/// CoreAudio render thread, which AVAudioEngine still owns and this class
-/// never touches directly.
+/// AVAudioEngine + AVAudioUnitSampler. Note on/off calls run through
+/// HostTimeScheduler, which fires them at their exact host times in
+/// *time* order (overlapping notes are the norm with the model generator) —
+/// keeping precise timing off the actual CoreAudio render thread, which
+/// AVAudioEngine still owns and this class never touches directly.
 final class SamplerAudioEngine: SoundEngine {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
-    private let schedulingQueue = DispatchQueue(label: "com.gesturecomposer.audio.scheduling", qos: .userInteractive)
+    private let scheduler: HostTimeScheduling = HostTimeScheduler()
+    private var graphConfigured = false
 
     func start() throws {
         try configureAudioSession()
 
-        let reverb = AVAudioUnitReverb()
-        engine.attach(sampler)
-        engine.attach(reverb)
-        engine.connect(sampler, to: reverb, format: nil)
-        engine.connect(reverb, to: engine.mainMixerNode, format: nil)
-        reverb.loadFactoryPreset(.mediumRoom)
-        reverb.wetDryMix = 15
+        if !graphConfigured {
+            let reverb = AVAudioUnitReverb()
+            engine.attach(sampler)
+            engine.attach(reverb)
+            engine.connect(sampler, to: reverb, format: nil)
+            engine.connect(reverb, to: engine.mainMixerNode, format: nil)
+            reverb.loadFactoryPreset(.mediumRoom)
+            reverb.wetDryMix = 15
+            loadInstrument()
+            graphConfigured = true
+        }
 
-        loadInstrument()
         try engine.start()
     }
 
     func stop() {
+        scheduler.cancelAll()
         engine.stop()
     }
 
     func scheduleNoteOn(pitch: UInt8, velocity: UInt8, atHostTime hostTime: UInt64) {
-        fire(atHostTime: hostTime) { [sampler] in
+        scheduler.schedule(atHostTime: hostTime) { [sampler] in
             sampler.startNote(pitch, withVelocity: velocity, onChannel: 0)
         }
     }
 
     func scheduleNoteOff(pitch: UInt8, atHostTime hostTime: UInt64) {
-        fire(atHostTime: hostTime) { [sampler] in
+        scheduler.schedule(atHostTime: hostTime) { [sampler] in
             sampler.stopNote(pitch, onChannel: 0)
-        }
-    }
-
-    private func fire(atHostTime hostTime: UInt64, action: @escaping () -> Void) {
-        schedulingQueue.async {
-            mach_wait_until(hostTime)
-            action()
         }
     }
 
