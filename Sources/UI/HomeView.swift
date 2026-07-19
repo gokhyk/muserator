@@ -4,6 +4,7 @@ struct HomeView: View {
     @StateObject private var library = LibraryStore()
 
     @State private var showingSession = false
+    @State private var showingSettings = false
     @State private var selectedComposition: Composition?
 
     var body: some View {
@@ -16,9 +17,21 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Compositions")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                }
+            }
             .safeAreaInset(edge: .bottom) {
                 newSessionButton
             }
+        }
+        .sheet(isPresented: $showingSettings) {
+            SettingsView()
         }
         .fullScreenCover(isPresented: $showingSession) {
             SessionView(library: library)

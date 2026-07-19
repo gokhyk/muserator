@@ -89,6 +89,21 @@ protocol NoteTokenizing {
     func encode(_ events: [NoteEvent]) -> [Int]
 }
 
+// MARK: - M4 personalization protocols
+
+/// Fits a UserProfile from per-prompt calibration recordings. Returns nil
+/// when there is not enough data to fit (the flow asks the user to retry).
+protocol ProfileFitting {
+    func fit(_ recordings: [CalibrationPrompt: [MotionFeatureVector]]) -> UserProfile?
+}
+
+/// On-device persistence for the per-user profile (Application Support).
+protocol UserProfileStoring: AnyObject {
+    func load() -> UserProfile?
+    func save(_ profile: UserProfile) throws
+    func delete() throws
+}
+
 protocol SoundEngine: AnyObject {
     func start() throws
     func stop()

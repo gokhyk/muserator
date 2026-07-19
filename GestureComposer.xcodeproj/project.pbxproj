@@ -52,6 +52,16 @@
 		3E7B9C000000000000000208 /* CoreMLGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000108 /* CoreMLGeneratorTests.swift */; };
 		3E7B9C000000000000000209 /* HostTimeScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C000000000000000109 /* HostTimeScheduler.swift */; };
 		3E7B9C00000000000000020A /* HostTimeSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E7B9C00000000000000010A /* HostTimeSchedulerTests.swift */; };
+		4A5D8E000000000000000201 /* MappedFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000101 /* MappedFeature.swift */; };
+		4A5D8E000000000000000202 /* PersonalizedGestureMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000102 /* PersonalizedGestureMapper.swift */; };
+		4A5D8E000000000000000203 /* CalibrationPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000103 /* CalibrationPrompt.swift */; };
+		4A5D8E000000000000000204 /* ProfileFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000104 /* ProfileFitter.swift */; };
+		4A5D8E000000000000000205 /* UserProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000105 /* UserProfileStore.swift */; };
+		4A5D8E000000000000000206 /* CalibrationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000106 /* CalibrationSession.swift */; };
+		4A5D8E000000000000000207 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000107 /* CalibrationView.swift */; };
+		4A5D8E000000000000000208 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000108 /* SettingsView.swift */; };
+		4A5D8E000000000000000209 /* ProfileFitterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E000000000000000109 /* ProfileFitterTests.swift */; };
+		4A5D8E00000000000000020A /* UserProfileStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D8E00000000000000010A /* UserProfileStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -112,6 +122,16 @@
 		3E7B9C000000000000000108 /* CoreMLGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreMLGeneratorTests.swift; sourceTree = "<group>"; };
 		3E7B9C000000000000000109 /* HostTimeScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostTimeScheduler.swift; sourceTree = "<group>"; };
 		3E7B9C00000000000000010A /* HostTimeSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostTimeSchedulerTests.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000101 /* MappedFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MappedFeature.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000102 /* PersonalizedGestureMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalizedGestureMapper.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000103 /* CalibrationPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationPrompt.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000104 /* ProfileFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileFitter.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000105 /* UserProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileStore.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000106 /* CalibrationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationSession.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000107 /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000108 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4A5D8E000000000000000109 /* ProfileFitterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileFitterTests.swift; sourceTree = "<group>"; };
+		4A5D8E00000000000000010A /* UserProfileStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -147,6 +167,8 @@
 				22B9FA32DD6851A9A9879FB2 /* GestureMapperTests.swift */,
 				3E7B9C00000000000000010A /* HostTimeSchedulerTests.swift */,
 				44D2D1AA09C41461648CBD90 /* LibraryStoreTests.swift */,
+				4A5D8E000000000000000109 /* ProfileFitterTests.swift */,
+				4A5D8E00000000000000010A /* UserProfileStoreTests.swift */,
 				F1238932385C92E676ED4EB5 /* MotionFeatureComputerTests.swift */,
 				3E7B9C000000000000000107 /* MusicalityGuardTests.swift */,
 				0B264AC7B7EDEBA462681D45 /* RuleBasedGeneratorTests.swift */,
@@ -199,6 +221,7 @@
 			children = (
 				33AA9C3838944F5F6D31E40C /* App */,
 				256BC468BE3A43A30D3A4B94 /* Audio */,
+				4A5D8E000000000000000301 /* Calibration */,
 				0841D6DF644BA6965E9B30F8 /* Core */,
 				87EB780A90833E3D42E810FA /* Generation */,
 				5F6E2CC1BF64F83313BF062E /* Library */,
@@ -215,10 +238,12 @@
 		55F9E5635D5EC8D9C114F9EE /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				4A5D8E000000000000000107 /* CalibrationView.swift */,
 				99BDDEE455A2EDD1C9D94E06 /* HomeView.swift */,
 				F0EB91B8E6DA77F2240A9714 /* PlayerView.swift */,
 				6C79C87E96DCBEFF60104B5F /* SaveCompositionSheet.swift */,
 				A3258765CB39D77B69C1688C /* SessionView.swift */,
+				4A5D8E000000000000000108 /* SettingsView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -246,8 +271,21 @@
 			isa = PBXGroup;
 			children = (
 				935A1DB85F7D9FB286BB6FEE /* GestureMapper.swift */,
+				4A5D8E000000000000000101 /* MappedFeature.swift */,
+				4A5D8E000000000000000102 /* PersonalizedGestureMapper.swift */,
 			);
 			path = Mapping;
+			sourceTree = "<group>";
+		};
+		4A5D8E000000000000000301 /* Calibration */ = {
+			isa = PBXGroup;
+			children = (
+				4A5D8E000000000000000103 /* CalibrationPrompt.swift */,
+				4A5D8E000000000000000106 /* CalibrationSession.swift */,
+				4A5D8E000000000000000104 /* ProfileFitter.swift */,
+				4A5D8E000000000000000105 /* UserProfileStore.swift */,
+			);
+			path = Calibration;
 			sourceTree = "<group>";
 		};
 		8002D278CBC3361C05163F4C /* Tests */ = {
@@ -443,6 +481,14 @@
 				3E7B9C000000000000000204 /* TokenizerConfig.swift in Sources */,
 				3E7B9C000000000000000205 /* SwiftTokenizer.swift in Sources */,
 				3E7B9C000000000000000209 /* HostTimeScheduler.swift in Sources */,
+				4A5D8E000000000000000201 /* MappedFeature.swift in Sources */,
+				4A5D8E000000000000000202 /* PersonalizedGestureMapper.swift in Sources */,
+				4A5D8E000000000000000203 /* CalibrationPrompt.swift in Sources */,
+				4A5D8E000000000000000204 /* ProfileFitter.swift in Sources */,
+				4A5D8E000000000000000205 /* UserProfileStore.swift in Sources */,
+				4A5D8E000000000000000206 /* CalibrationSession.swift in Sources */,
+				4A5D8E000000000000000207 /* CalibrationView.swift in Sources */,
+				4A5D8E000000000000000208 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -462,6 +508,8 @@
 				3E7B9C000000000000000207 /* MusicalityGuardTests.swift in Sources */,
 				3E7B9C000000000000000208 /* CoreMLGeneratorTests.swift in Sources */,
 				3E7B9C00000000000000020A /* HostTimeSchedulerTests.swift in Sources */,
+				4A5D8E000000000000000209 /* ProfileFitterTests.swift in Sources */,
+				4A5D8E00000000000000020A /* UserProfileStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -23,12 +23,14 @@ final class SessionEngine: ObservableObject {
     @Published private(set) var lastRecording: RecordedSession?
 
     private let motionExtractor: MotionFeatureExtracting
-    private let mapper: GestureMapping = GestureMapper()
+    /// Chosen per session: personalized when a UserProfile exists (M4).
+    private var mapper: GestureMapping = GestureMapper()
     /// Chosen per session from GeneratorFlag (rules vs Core ML model).
     private var generator: NoteGenerator = RuleBasedGenerator()
     private let musicalityGuard: MusicalityGuarding = MusicalityGuard()
     private let soundEngine: SoundEngine
     private let recorder: CompositionRecording
+    private let profileStore: UserProfileStoring
 
     private var generationTimer: DispatchSourceTimer?
     private let generationQueue = DispatchQueue(label: "com.gesturecomposer.generation")
@@ -43,12 +45,21 @@ final class SessionEngine: ObservableObject {
     private static let generationTickInterval = 0.05
     private static let maxLastNotes = 8
 
+    // M4 continuous adaptation: session feature samples for the EMA range
+    // update (30 Hz → ~33 min at this cap; guarded by conditioningLock).
+    private var adaptationSamples: [[Float]] = []
+    private static let maxAdaptationSamples = 60_000
+    private static let minAdaptationSamples = 100
+    private static let adaptationAlpha: Float = 0.02
+
     init(motionExtractor: MotionFeatureExtracting = MotionFeatureExtractor(),
          soundEngine: SoundEngine = SamplerAudioEngine(),
-         recorder: CompositionRecording = CompositionRecorder()) {
+         recorder: CompositionRecording = CompositionRecorder(),
+         profileStore: UserProfileStoring = UserProfileStore()) {
         self.motionExtractor = motionExtractor
         self.soundEngine = soundEngine
         self.recorder = recorder
+        self.profileStore = profileStore
     }
 
     func start() {
@@ -64,6 +75,10 @@ final class SessionEngine: ObservableObject {
         }
 
         lastRecording = nil
+        mapper = profileStore.load().map { PersonalizedGestureMapper(profile: $0) } ?? GestureMapper()
+        conditioningLock.lock()
+        adaptationSamples.removeAll()
+        conditioningLock.unlock()
         recorder.begin(key: key, tempoBPM: tempoBPM, instrumentID: instrumentID)
         musicalityGuard.reset(key: key, seed: nil)
         let bus = MIDIEventBus(musicalityGuard: musicalityGuard, soundEngine: soundEngine, recorder: recorder)
@@ -95,11 +110,45 @@ final class SessionEngine: ObservableObject {
         generationTimer = nil
         soundEngine.stop()
         lastRecording = recorder.finish()
+        adaptProfile()
         isRunning = false
     }
 
     func clearLastRecording() {
         lastRecording = nil
+    }
+
+    /// M4 continuous adaptation: nudge the profile's feature ranges toward
+    /// this session's observed 5th–95th percentiles (EMA, alpha 0.02) so the
+    /// mapping tracks the user over time. No profile → nothing to adapt.
+    private func adaptProfile() {
+        guard var profile = profileStore.load() else { return }
+
+        conditioningLock.lock()
+        let samples = adaptationSamples
+        adaptationSamples.removeAll()
+        conditioningLock.unlock()
+        guard samples.count >= Self.minAdaptationSamples else { return }
+
+        for (index, feature) in MappedFeature.allCases.enumerated() {
+            guard let oldRange = profile.featureRanges[feature.rawValue] else { continue }
+            let values = samples.map { $0[index] }.sorted()
+            let low = values[Int(Double(values.count - 1) * 0.05)]
+            let high = values[Int(Double(values.count - 1) * 0.95)]
+
+            let alpha = Self.adaptationAlpha
+            let newLow = oldRange.lowerBound * (1 - alpha) + low * alpha
+            let newHigh = oldRange.upperBound * (1 - alpha) + high * alpha
+            profile.featureRanges[feature.rawValue] = newLow...max(newHigh, newLow)
+        }
+
+        do {
+            try profileStore.save(profile)
+        } catch {
+            #if DEBUG
+            print("SessionEngine: failed to save adapted profile: \(error)")
+            #endif
+        }
     }
 
     /// Called on the control queue (30 Hz), inside MotionFeatureExtractor.
@@ -109,6 +158,9 @@ final class SessionEngine: ObservableObject {
         conditioningLock.lock()
         latestConditioning = conditioning
         latestMotionTimestamp = features.timestamp
+        if adaptationSamples.count < Self.maxAdaptationSamples {
+            adaptationSamples.append(MappedFeature.allCases.map { $0.value(from: features) })
+        }
         conditioningLock.unlock()
 
         DispatchQueue.main.async { [weak self] in

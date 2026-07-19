@@ -105,6 +105,19 @@ protocol NoteTokenizing {
     func decode(_ tokens: [Int]) -> [NoteEvent]
     func encode(_ events: [NoteEvent]) -> [Int]
 }
+
+// M4: personalization. UserProfile.featureRanges keys and mappingWeights
+// columns follow MappedFeature order (energy, smoothness, tilt, yawRate)
+// plus a trailing bias column; rows are the five conditioning outputs.
+protocol ProfileFitting {
+    func fit(_ recordings: [CalibrationPrompt: [MotionFeatureVector]]) -> UserProfile?
+}
+
+protocol UserProfileStoring: AnyObject {
+    func load() -> UserProfile?
+    func save(_ profile: UserProfile) throws
+    func delete() throws
+}
 ```
 
 Tokenizer config (M3) lives in tokenizer.json bundled from training/; the Swift
